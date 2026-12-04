@@ -132,6 +132,7 @@ window.SBT_CONFIG = {
       const itemsHTML = (report.behaviors || [])
         .map((b, i) => `<div class="report-item"><span class="report-item-index">${i + 1}</span><span>${this.escapeHTML(b)}</span></div>`)
         .join('');
+      const compactCls = (report.behaviors || []).length >= 5 ? ' compact-cols' : '';
 
       return `<article class="student-report ${type}" aria-label="${title}">
   <header class="report-top">
@@ -146,7 +147,7 @@ window.SBT_CONFIG = {
   </section>
   <section class="report-section">
     <div class="report-section-title">${heading}</div>
-    <div class="report-items">${itemsHTML}</div>
+    <div class="report-items${compactCls}">${itemsHTML}</div>
   </section>
   ${section('ملاحظات المعلم', report.notes)}
   ${!positive ? section('الإجراء التربوي المتخذ', report.actionTaken) : ''}
@@ -363,6 +364,34 @@ window.SBT_CONFIG = {
       } finally {
         clearTimeout(timer);
       }
+    },
+
+    async printOnePage(containerSelector) {
+      if (document.fonts) await document.fonts.ready;
+      const container = document.querySelector(containerSelector);
+      const reportEl = container && container.querySelector('.student-report');
+      if (reportEl) {
+        reportEl.style.removeProperty('--print-scale');
+        // تقدير ارتفاع المحتوى داخل صفحة A4 (281mm ~ 1040px عند 96dpi مع هامش أمان)
+        const wasHidden = getComputedStyle(container).display === 'none';
+        const prevCss = container.style.cssText;
+        if (wasHidden) {
+          container.style.cssText = 'display:block;position:fixed;left:-9999px;top:0;width:730px;visibility:hidden;';
+        }
+        const height = reportEl.scrollHeight;
+        if (wasHidden) container.style.cssText = prevCss;
+
+        const maxOnePageHeight = 960;
+        if (height > maxOnePageHeight) {
+          const scale = Math.max(0.55, Math.min(1, Number((maxOnePageHeight / height).toFixed(3))));
+          reportEl.style.setProperty('--print-scale', String(scale));
+        }
+
+        const cleanup = () => reportEl.style.removeProperty('--print-scale');
+        window.addEventListener('afterprint', cleanup, { once: true });
+        setTimeout(cleanup, 4000);
+      }
+      window.print();
     },
 
     logout() {

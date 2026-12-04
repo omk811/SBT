@@ -353,8 +353,9 @@
 
         @media print {
             html, body {
-                height: auto;
-                overflow: visible;
+                min-height: 0 !important;
+                height: auto !important;
+                overflow: visible !important;
                 background: white !important;
                 margin: 0 !important;
                 padding: 0 !important;
@@ -811,8 +812,7 @@
                 return;
             }
             document.getElementById('savedPrintOutput').innerHTML = SBT.renderStudentReportHTML(report);
-            if (document.fonts) await document.fonts.ready;
-            window.print();
+            await SBT.printOnePage('#savedPrintOutput');
         }
 
         function openStudentSummary(studentName) {
@@ -831,8 +831,7 @@
         async function printStudentSummary() {
             if (!currentSummaryHTML) return;
             document.getElementById('savedPrintOutput').innerHTML = currentSummaryHTML;
-            if (document.fonts) await document.fonts.ready;
-            window.print();
+            await SBT.printOnePage('#savedPrintOutput');
         }
 
         function goBack() {

@@ -525,10 +525,13 @@
         }
 
         @media print {
-            body {
+            html, body {
+                min-height: 0 !important;
+                height: auto !important;
                 background: white !important;
                 padding: 0 !important;
                 margin: 0 !important;
+                overflow: visible !important;
             }
             #loginPage,
             .top-bar,
@@ -1236,8 +1239,7 @@
                 SBT.showToast('⚠️ يرجى إنشاء التقرير أولاً');
                 return;
             }
-            const ready = document.fonts ? document.fonts.ready : Promise.resolve();
-            ready.then(() => window.print());
+            SBT.printOnePage('#reportOutput');
         }
 
         function shareWhatsApp() {

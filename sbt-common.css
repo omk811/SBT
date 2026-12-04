@@ -394,13 +394,28 @@ textarea:focus-visible {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 10mm;
+    margin: 8mm;
+  }
+  html,
+  body {
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    overflow: visible !important;
   }
   .sbt-modal-backdrop {
     display: none !important;
   }
   .student-report {
-    font-size: 11pt !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    font-size: 9.5pt !important;
+    line-height: 1.45 !important;
+    zoom: var(--print-scale, 1);
+    break-after: avoid !important;
+    page-break-after: avoid !important;
   }
   .student-report,
   .student-report * {
@@ -410,18 +425,112 @@ textarea:focus-visible {
   }
   .report-top {
     display: grid !important;
-    grid-template-columns: 64px minmax(0, 1fr) auto !important;
-    border-radius: 18px !important;
-    padding: 18px !important;
+    grid-template-columns: 48px minmax(0, 1fr) auto !important;
+    gap: 12px !important;
+    border-radius: 12px !important;
+    padding: 10px 14px !important;
   }
-  .report-meta {
-    grid-template-columns: 2fr 1fr 1fr !important;
+  .report-mark {
+    width: 46px !important;
+    height: 46px !important;
+    font-size: 1.4rem !important;
+    border-radius: 12px !important;
+  }
+  .report-heading h2 {
+    font-size: 15pt !important;
+    line-height: 1.25 !important;
+  }
+  .report-heading p {
+    font-size: 8.8pt !important;
+    margin-top: 2px !important;
   }
   .report-kind {
     grid-column: auto !important;
+    padding: 5px 10px !important;
+    font-size: 8.5pt !important;
   }
-  .report-heading h2 {
-    font-size: 20pt !important;
+  .report-meta {
+    grid-template-columns: 2fr 1fr 1fr !important;
+    gap: 8px !important;
+    margin: 8px 0 !important;
+  }
+  .meta-card {
+    padding: 6px 10px !important;
+    border-radius: 8px !important;
+  }
+  .meta-card small {
+    font-size: 7.2pt !important;
+  }
+  .meta-card strong {
+    font-size: 9.2pt !important;
+  }
+  .report-section {
+    margin-top: 8px !important;
+    border-radius: 8px !important;
+    break-inside: avoid !important;
+  }
+  .report-section-title {
+    padding: 5px 12px !important;
+    font-size: 9.2pt !important;
+  }
+  .report-items {
+    padding: 8px 10px !important;
+    gap: 5px !important;
+  }
+  .report-items.compact-cols {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 5px 10px !important;
+  }
+  .report-item {
+    padding: 5px 8px !important;
+    gap: 7px !important;
+    border-radius: 7px !important;
+    font-size: 9pt !important;
+  }
+  .report-item-index {
+    flex: 0 0 20px !important;
+    height: 20px !important;
+    font-size: 7.5pt !important;
+  }
+  .report-text {
+    padding: 8px 12px !important;
+    font-size: 9pt !important;
+    line-height: 1.45 !important;
+  }
+  .report-message {
+    margin-top: 8px !important;
+    padding: 8px 12px !important;
+    font-size: 8.8pt !important;
+    line-height: 1.4 !important;
+  }
+  .report-signatures {
+    margin-top: 12px !important;
+    gap: 24px !important;
+    font-size: 9pt !important;
+  }
+  .signature-line {
+    height: 24px !important;
+    margin-bottom: 4px !important;
+  }
+  .report-credit {
+    margin-top: 10px !important;
+    padding-top: 6px !important;
+    font-size: 8pt !important;
+  }
+  .summary-stats {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 6px !important;
+    margin: 8px 0 !important;
+  }
+  .summary-stat {
+    padding: 6px !important;
+  }
+  .summary-stat strong {
+    font-size: 1.1rem !important;
+  }
+  .summary-entry {
+    padding: 7px 10px !important;
+    font-size: 8.8pt !important;
   }
   .report-top,
   .report-meta,
@@ -429,9 +538,5 @@ textarea:focus-visible {
   .report-signatures,
   .summary-entry {
     break-inside: avoid;
-  }
-  .report-section {
-    break-inside: auto !important;
-    border-radius: 8px !important;
   }
 }
