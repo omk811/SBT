@@ -7,30 +7,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="sbt-common.css">
+    <script src="sbt-common.js"></script>
     <style>
-        /* إخفاء واجهة التسجيل عند الطباعة */
-        @media print {
-            #loginPage {
-                display: none !important;
-            }
-        }
-    </style>
-    <style>
-        :root {
-            --primary: #1a4d2e;
-            --secondary: #4f9d69;
-            --accent: #d4af37;
-            --danger: #c1292e;
-            --warning: #f57c00;
-            --info: #0277bd;
-            --bg: #f8f9fa;
-            --surface: #ffffff;
-            --text: #212121;
-            --text-secondary: #666;
-            --border: #e0e0e0;
-            --shadow: rgba(0, 0, 0, 0.08);
-        }
-
         * {
             margin: 0;
             padding: 0;
@@ -49,6 +28,20 @@
         .container {
             max-width: 1400px;
             margin: 0 auto;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .top-bar-status {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
         }
 
         header {
@@ -108,8 +101,8 @@
         }
 
         .section-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
         }
 
         .section-title {
@@ -162,7 +155,7 @@
 
         .grid-2 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 20px;
         }
 
@@ -182,8 +175,7 @@
 
         .category-header {
             font-weight: 700;
-            font-size: 1.3rem;
-            color: var(--primary);
+            font-size: 1.25rem;
             margin-bottom: 15px;
             padding: 12px 20px;
             background: linear-gradient(135deg, var(--accent) 0%, #b8941f 100%);
@@ -210,42 +202,75 @@
         }
 
         .behavior-item input[type="checkbox"] {
-            width: 24px;
-            height: 24px;
+            width: 22px;
+            height: 22px;
             cursor: pointer;
             accent-color: var(--secondary);
+            flex-shrink: 0;
         }
 
         .behavior-item label {
             margin: 0;
             flex: 1;
             cursor: pointer;
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             font-weight: 500;
         }
 
+        .custom-behavior-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: stretch;
+        }
+
+        .custom-behavior-row input {
+            flex: 2;
+            min-width: 220px;
+        }
+
+        .custom-behavior-row select {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .custom-list {
+            margin-top: 12px;
+            display: grid;
+            gap: 8px;
+        }
+
         .btn {
-            padding: 16px 36px;
+            padding: 13px 26px;
             border: none;
             border-radius: 12px;
             font-family: 'Cairo', sans-serif;
-            font-size: 1.1rem;
+            font-size: 1rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            background: #eef2f5;
+            color: var(--text);
         }
 
-        .btn:hover {
+        .btn:hover:not(:disabled) {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.14);
         }
 
-        .btn:active {
-            transform: translateY(0);
+        .btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.9rem;
         }
 
         .btn-primary {
@@ -268,19 +293,46 @@
             color: white;
         }
 
+        .btn-purple {
+            background: linear-gradient(135deg, #5e35b1 0%, #7e57c2 100%);
+            color: white;
+        }
+
+        .btn-dark {
+            background: #455a64;
+            color: white;
+        }
+
         .buttons-row {
             display: flex;
-            gap: 15px;
+            gap: 12px;
             flex-wrap: wrap;
             margin-top: 25px;
             justify-content: center;
         }
 
+        .students-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .legend-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 0.8rem;
+            align-items: center;
+        }
+
         .students-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
             gap: 12px;
-            margin-top: 15px;
+            margin-top: 12px;
         }
 
         .student-chip {
@@ -290,7 +342,7 @@
             border: 2px solid var(--border);
             font-weight: 500;
             text-align: center;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
             cursor: pointer;
             position: relative;
         }
@@ -299,13 +351,7 @@
             background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
             color: white;
             border-color: var(--primary);
-            transform: scale(1.05);
-        }
-
-        .student-chip:hover .stat-badge {
-            background: rgba(255,255,255,0.25);
-            color: white;
-            border-color: rgba(255,255,255,0.4);
+            transform: scale(1.03);
         }
 
         .student-chip.selected {
@@ -315,32 +361,38 @@
             box-shadow: 0 4px 12px rgba(26, 77, 46, 0.3);
         }
 
+        .student-chip:hover .stat-badge,
         .student-chip.selected .stat-badge {
             background: rgba(255,255,255,0.25);
             color: white;
             border-color: rgba(255,255,255,0.4);
         }
 
-        /* ألوان الشريحة حسب نوع التقارير */
         .student-chip.has-negative {
             border-color: #ffb3b3;
             background: linear-gradient(135deg, #fff8f8 0%, #fff0f0 100%);
         }
+
         .student-chip.has-positive {
             border-color: #a5d6a7;
             background: linear-gradient(135deg, #f7fff7 0%, #f0fff0 100%);
         }
+
+        .student-chip.has-academic {
+            border-color: #90caf9;
+            background: linear-gradient(135deg, #f5fbff 0%, #e8f4fd 100%);
+        }
+
         .student-chip.has-both {
             border-color: #ffe082;
             background: linear-gradient(135deg, #fffdf0 0%, #fff9e0 100%);
         }
 
-        /* شارات الإحصائية */
         .stat-badges {
             display: flex;
             justify-content: center;
             gap: 4px;
-            margin-top: 5px;
+            margin-top: 6px;
             flex-wrap: wrap;
         }
 
@@ -352,7 +404,6 @@
             border-radius: 20px;
             font-size: 0.68rem;
             font-weight: 700;
-            transition: all 0.3s;
         }
 
         .stat-badge.neg {
@@ -367,12 +418,10 @@
             border: 1px solid #c8e6c9;
         }
 
-        .loading-stats {
-            text-align: center;
-            color: #aaa;
-            font-size: 0.8rem;
-            padding: 4px;
-            font-style: italic;
+        .stat-badge.acad {
+            background: #e3f2fd;
+            color: #0277bd;
+            border: 1px solid #bbdefb;
         }
 
         #reportOutput {
@@ -381,9 +430,6 @@
             border-radius: 12px;
             padding: 30px;
             margin-top: 20px;
-            white-space: pre-wrap;
-            font-family: 'Cairo', sans-serif;
-            line-height: 2;
             direction: rtl;
             display: none;
             box-shadow: 0 4px 20px var(--shadow);
@@ -391,207 +437,18 @@
 
         #reportOutput.show {
             display: block;
-            animation: slideDown 0.4s ease;
+            animation: slideDown 0.35s ease;
         }
-
-        .student-report { --report-color:#1a4d2e; --report-soft:#edf7f1; max-width:900px; margin:auto; color:#17231c; font-size:1rem; line-height:1.8; white-space:normal; }
-        .student-report.positive { --report-color:#247a47; --report-soft:#edf9f1; }
-        .student-report.negative { --report-color:#b85a18; --report-soft:#fff6ed; }
-        .report-top { display:grid; grid-template-columns:72px 1fr auto; align-items:center; gap:18px; padding:20px; border:2px solid var(--report-color); border-radius:18px; background:linear-gradient(135deg,#fff,var(--report-soft)); }
-        .report-top::before { content:none; }
-        .report-top { box-shadow:none; margin-bottom:0; }
-        .report-mark { width:64px; height:64px; display:grid; place-items:center; border-radius:18px; background:var(--report-color); color:#fff; font-size:2rem; }
-        .report-heading h2 { margin:0; color:var(--report-color); font:700 1.8rem 'Amiri',serif; }
-        .report-heading p { margin:2px 0 0; color:#5d6a62; }
-        .report-kind { padding:8px 14px; border-radius:999px; color:#fff; background:var(--report-color); font-weight:800; white-space:nowrap; }
-        .report-meta { display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px; margin:18px 0; }
-        .meta-card { padding:12px 16px; border:1px solid #dce5df; border-radius:12px; background:#fff; }
-        .meta-card small { display:block; color:#66736b; font-size:.78rem; }
-        .meta-card strong { color:#1d3427; font-size:1rem; }
-        .report-section { margin-top:14px; border:1px solid #dce5df; border-radius:14px; overflow:hidden; break-inside:avoid; }
-        .report-section-title { padding:9px 15px; color:#fff; background:var(--report-color); font-weight:800; }
-        .report-items { display:grid; gap:9px; padding:14px; background:#fff; }
-        .report-item { display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border-radius:10px; background:var(--report-soft); }
-        .report-item-index { flex:0 0 28px; height:28px; display:grid; place-items:center; border-radius:50%; color:#fff; background:var(--report-color); font-weight:800; font-size:.8rem; }
-        .report-text { padding:13px 16px; background:#fff; white-space:pre-wrap; }
-        .report-message { margin-top:15px; padding:13px 16px; border-right:5px solid var(--report-color); border-radius:10px; background:var(--report-soft); color:#30483a; }
-        .report-signatures { display:grid; grid-template-columns:1fr 1fr; gap:32px; margin-top:24px; text-align:center; }
-        .signature-line { height:40px; border-bottom:1px solid #66736b; margin-bottom:5px; }
-        .report-credit { margin-top:18px; padding-top:10px; border-top:1px dashed #bdc9c1; text-align:center; color:#5d6a62; font-size:.85rem; }
 
         @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .report-header {
-            text-align: center;
-            border-bottom: 3px double var(--primary);
-            padding-bottom: 20px;
-            margin-bottom: 25px;
-        }
-
-        .report-title {
-            font-family: 'Amiri', serif;
-            font-size: 2rem;
-            color: var(--primary);
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .report-subtitle {
-            color: var(--text-secondary);
-            font-size: 1.1rem;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            margin: 0 5px;
-        }
-
-        .badge-level-1 {
-            background: #e3f2fd;
-            color: #0277bd;
-        }
-
-        .badge-level-2 {
-            background: #fff3e0;
-            color: #f57c00;
-        }
-
-        .badge-level-3 {
-            background: #ffebee;
-            color: #c1292e;
-        }
-
-        .toast {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%) translateY(-100px);
-            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
-            color: white;
-            padding: 16px 30px;
-            border-radius: 12px;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
-            z-index: 1000;
-            font-weight: 600;
-            opacity: 0;
-            transition: all 0.4s ease;
-        }
-
-        .toast.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        @media print {
-            /* إخفاء كل شيء ما عدا التقرير */
-            body {
-                background: white !important;
-                padding: 0 !important;
-                margin: 0 !important;
-            }
-            
-            #loginPage,
-            .container > header,
-            .section-card,
-            .buttons-row,
-            #studentsSection,
-            #toast,
-            .container > *:not(#reportOutput) {
-                display: none !important;
-            }
-            
-            .container {
-                max-width: 100% !important;
-                padding: 0 !important;
-                margin: 0 !important;
-            }
-            
-            #reportOutput {
-                display: block !important;
-                border: none !important;
-                box-shadow: none !important;
-                padding: 0 !important;
-                margin: 0 !important;
-                background: white !important;
-                page-break-inside: auto !important;
-                page-break-after: auto !important;
-                height: auto !important;
-            }
-            
-            .report-top,.report-meta,.report-item,.report-signatures { break-inside:avoid; }
-            .report-section { break-inside:auto; }
-
-            .student-report { font-size:11pt !important; }
-            .student-report, .student-report * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
-            .report-top { display:grid !important; grid-template-columns:64px minmax(0,1fr) auto !important; border-radius:18px !important; padding:18px !important; }
-            .report-meta { grid-template-columns:2fr 1fr 1fr !important; }
-            .report-kind { grid-column:auto !important; }
-            .report-section { break-inside:auto !important; }
-            .report-heading h2 { font-size:20pt !important; }
-            .report-section { border-radius:6px !important; }
-            
-            /* ضمان طباعة صفحة واحدة فقط */
-            @page {
-                size: A4 portrait;
-                margin: 10mm;
-            }
-            
-            html, body {
-                height: auto !important;
-                overflow: visible !important;
-            }
-        }
-
-        @media screen and (max-width: 768px) {
-            header h1 {
-                font-size: 1.8rem;
-            }
-            
-            .section-title {
-                font-size: 1.5rem;
-            }
-            
-            .grid-2 {
-                grid-template-columns: 1fr;
-            }
-            
-            .buttons-row {
-                flex-direction: column;
-            }
-            
-            .btn {
-                width: 100%;
-                justify-content: center;
-            }
-
-            .report-top { grid-template-columns:54px 1fr; padding:14px; }
-            .report-mark { width:50px; height:50px; font-size:1.5rem; }
-            .report-kind { grid-column:1 / -1; justify-self:start; }
-            .report-heading h2 { font-size:1.45rem; }
-            .report-meta { grid-template-columns:1fr; }
-            .report-signatures { gap:14px; }
+            from { opacity: 0; transform: translateY(-16px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         /* صفحة تسجيل الدخول */
         #loginPage {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
+            inset: 0;
             background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
             display: flex;
             justify-content: center;
@@ -605,101 +462,58 @@
 
         .login-card {
             background: white;
-            padding: 50px;
+            padding: 46px;
             border-radius: 24px;
             box-shadow: 0 20px 60px rgba(0,0,0,0.3);
             max-width: 450px;
-            width: 90%;
+            width: 92%;
             text-align: center;
-            animation: slideIn 0.5s ease;
-        }
-
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
         }
 
         .login-card h1 {
             font-family: 'Amiri', serif;
             color: var(--primary);
             font-size: 2.2rem;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
         }
 
         .login-card p {
             color: var(--text-secondary);
-            margin-bottom: 35px;
-            font-size: 1.1rem;
+            margin-bottom: 28px;
+            font-size: 1.05rem;
         }
 
         .login-icon {
-            font-size: 4rem;
-            margin-bottom: 20px;
+            font-size: 3.6rem;
+            margin-bottom: 14px;
         }
 
         #employeeId {
-            width: 100%;
-            padding: 18px 24px;
-            border: 2px solid var(--border);
-            border-radius: 12px;
-            font-family: 'Cairo', sans-serif;
-            font-size: 1.3rem;
             text-align: center;
+            font-size: 1.25rem;
             letter-spacing: 2px;
-            margin-bottom: 25px;
-            transition: all 0.3s ease;
-        }
-
-        #employeeId:focus {
-            outline: none;
-            border-color: var(--secondary);
-            box-shadow: 0 0 0 4px rgba(79, 157, 105, 0.1);
+            margin-bottom: 20px;
         }
 
         #loginBtn {
             width: 100%;
-            padding: 18px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-family: 'Cairo', sans-serif;
-            font-size: 1.2rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        #loginBtn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            padding: 16px;
+            font-size: 1.15rem;
         }
 
         .error-message {
             color: var(--danger);
             background: #ffebee;
-            padding: 12px 20px;
-            border-radius: 8px;
-            margin-top: 15px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-top: 14px;
             display: none;
             font-weight: 600;
+            font-size: 0.95rem;
         }
 
         .error-message.show {
             display: block;
-            animation: shake 0.5s;
-        }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-10px); }
-            75% { transform: translateX(10px); }
         }
 
         #mainApp {
@@ -709,23 +523,61 @@
         #mainApp.show {
             display: block;
         }
+
+        @media print {
+            body {
+                background: white !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            #loginPage,
+            .top-bar,
+            .container > header,
+            .section-card,
+            .buttons-row,
+            #toast,
+            .container > *:not(#reportOutput) {
+                display: none !important;
+            }
+            .container {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            #reportOutput {
+                display: block !important;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                background: white !important;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            body { padding: 12px; }
+            header { padding: 24px 16px; }
+            header h1 { font-size: 1.8rem; }
+            .section-card { padding: 20px 16px; }
+            .section-title { font-size: 1.45rem; }
+            .buttons-row { flex-direction: column; }
+            .buttons-row .btn { width: 100%; }
+            .login-card { padding: 28px 20px; }
+        }
     </style>
-<script src="sbt-common.js"></script>
-<style>button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #0277bd;outline-offset:3px}.toast{max-width:calc(100vw - 24px);overflow-wrap:anywhere}@media(max-width:400px){body{padding:10px}.container,.section{min-width:0}.login-card{padding:22px}}</style>
 </head>
 <body>
     <!-- صفحة تسجيل الدخول -->
     <div id="loginPage">
         <div class="login-card">
             <div class="login-icon">🔐</div>
-            <h1>تسجيل الدخول</h1><button type="button" onclick="SBT.logout()">إنهاء الجلسة</button>
-            <p>نظام رصد السلوكيات الطلابية</p>
-            
+            <h1>تسجيل الدخول</h1>
+            <p>نظام رصد السلوكيات ومتابعة التحصيل</p>
+
             <input type="password" id="employeeId" placeholder="أدخل رمز الدخول" maxlength="128" autocomplete="current-password" aria-label="رمز الدخول">
-            
-            <button id="loginBtn" onclick="login()">دخول النظام</button>
-            
-            <div id="errorMessage" class="error-message">
+            <button id="loginBtn" class="btn btn-primary" type="button" onclick="login()">دخول النظام</button>
+
+            <div id="errorMessage" class="error-message" role="alert">
                 تعذر الدخول؛ تحقق من رمز الدخول والاتصال وإعداد الخادم.
             </div>
         </div>
@@ -733,388 +585,219 @@
 
     <!-- التطبيق الرئيسي -->
     <div id="mainApp">
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    
-    <div class="container"><button class="btn" onclick="SBT.logout()">تسجيل الخروج</button>
-        <header>
-            <h1>🎓 نظام رصد السلوكيات الطلابية</h1>
-            <p>مشروع تربوي لمتابعة سلوك الطلبة والتواصل مع أولياء الأمور</p>
-        </header>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-        <div class="section-card">
-            <h2 class="section-title">معلومات الطالب</h2>
-            <div class="grid-2">
+        <div class="container">
+            <div class="top-bar">
+                <span id="studentsSourceNote" class="top-bar-status"></span>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm btn-purple" onclick="viewReports()">📊 التقارير المحفوظة</button>
+                    <button type="button" class="btn btn-sm" onclick="SBT.logout()">تسجيل الخروج</button>
+                </div>
+            </div>
+
+            <header>
+                <h1>🎓 نظام رصد السلوكيات الطلابية</h1>
+                <p>مشروع تربوي لمتابعة سلوك الطلبة وتحصيلهم والتواصل مع أولياء الأمور</p>
+            </header>
+
+            <div class="section-card">
+                <h2 class="section-title">معلومات الطالب</h2>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="className">🏫 الشعبة الدراسية: <span style="color: var(--danger); font-weight: bold;">*</span></label>
+                        <select id="className" onchange="loadStudents()" required style="border: 2px solid var(--primary);">
+                            <option value="">⚠️ اختر الشعبة أولاً...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">التاريخ:</label>
+                        <input type="date" id="date">
+                    </div>
+                </div>
+
+                <div id="studentsSection" style="display: none;">
+                    <div class="form-group">
+                        <div class="students-header">
+                            <label style="margin:0;">اختر الطالب:</label>
+                            <button type="button" class="btn btn-sm" id="refreshStatsBtn" onclick="refreshStatsCache()">🔄 تحديث الإحصائيات</button>
+                        </div>
+                        <div class="legend-bar">
+                            <span style="color:#666;">📊 الإحصائية:</span>
+                            <span class="stat-badge neg">⚠️ سلبي</span>
+                            <span class="stat-badge acad">📘 تحصيلي</span>
+                            <span class="stat-badge pos">⭐ إيجابي</span>
+                        </div>
+                        <div class="students-grid" id="studentsGrid"></div>
+                    </div>
+                </div>
+
                 <div class="form-group">
-                    <label for="className">🏫 الشعبة الدراسية: <span style="color: red; font-weight: bold;">*</span></label>
-                    <select id="className" onchange="loadStudents()" required style="border: 2px solid #1a4d2e;">
-                        <option value="">⚠️ اختر الشعبة أولاً...</option>
-                        <option value="الخامس/1">الخامس 1</option>
-                        <option value="الخامس/2">الخامس 2</option>
-                        <option value="الخامس/3">الخامس 3</option>
+                    <label for="studentName">الطالب المختار:</label>
+                    <input type="text" id="studentName" readonly placeholder="اختر الشعبة أولاً ثم اختر الطالب..." style="background: #f5f5f5; cursor: not-allowed;">
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2 class="section-title">السلوكيات والملاحظات السلبية والتحصيلية</h2>
+
+                <!-- السلوكيات الصفية -->
+                <div class="behavior-category">
+                    <div class="category-header" style="background: linear-gradient(135deg, #0277bd 0%, #01579b 100%);">📚 السلوكيات الصفية</div>
+                    <div class="behavior-item"><input type="checkbox" class="negative-behavior" data-level="1" id="b1" value="الحديث الجانبي المستمر أثناء الحصة"><label for="b1">الحديث الجانبي المستمر أثناء الحصة</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="negative-behavior" data-level="1" id="b2" value="الضحك والقهقهة بلا مبرر"><label for="b2">الضحك والقهقهة بلا مبرر</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="negative-behavior" data-level="1" id="b3" value="التحرك من المقعد دون استئذان"><label for="b3">التحرك من المقعد دون استئذان</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="negative-behavior" data-level="1" id="b4" value="اللعب بالأدوات المدرسية أثناء الشرح"><label for="b4">اللعب بالأدوات المدرسية أثناء الشرح</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="negative-behavior" data-level="1" id="b5" value="التشويش والإزعاج المتعمد"><label for="b5">التشويش والإزعاج المتعمد</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="negative-behavior" data-level="1" id="b6" value="عدم الإنصات لتوجيهات المعلم"><label for="b6">عدم الإنصات لتوجيهات المعلم</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="negative-behavior" data-level="1" id="b7" value="المقاطعة المتكررة للمعلم"><label for="b7">المقاطعة المتكررة للمعلم</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="negative-behavior" data-level="2" id="b8" value="الخروج من الصف دون إذن"><label for="b8">الخروج من الصف دون إذن</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="negative-behavior" data-level="1" id="b9" value="طلبات الخروج للحمام بشكل متكرر"><label for="b9">طلبات الخروج للحمام بشكل متكرر في كل حصة</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="negative-behavior" data-level="1" id="b10" value="شرب الماء بشكل مبالغ فيه"><label for="b10">شرب الماء بشكل مبالغ فيه دون ضرورة</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="negative-behavior" data-level="1" id="b11" value="تناول المأكولات أثناء الحصة"><label for="b11">تناول المأكولات أو المشروبات أثناء الحصة</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="negative-behavior" data-level="1" id="b12" value="النوم أو وضع الرأس على الطاولة"><label for="b12">النوم أو وضع الرأس على الطاولة</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="negative-behavior" data-level="2" id="b13" value="الانشغال بالهاتف أو الأجهزة الإلكترونية"><label for="b13">الانشغال بالهاتف أو الأجهزة الإلكترونية</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="negative-behavior" data-level="2" id="b14" value="التأخر المتكرر عن الحصص"><label for="b14">التأخر المتكرر عن الحصص</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="negative-behavior" data-level="2" id="b15" value="عدم الالتزام بالزي المدرسي"><label for="b15">عدم الالتزام بالزي المدرسي</label></div>
+                </div>
+
+                <!-- الملاحظات التحصيلية -->
+                <div class="behavior-category">
+                    <div class="category-header" style="background: linear-gradient(135deg, #f57c00 0%, #ef6c00 100%);">📝 الملاحظات التحصيلية</div>
+                    <div class="behavior-item"><input type="checkbox" class="academic-behavior" id="t1" value="عدم إحضار الكتب والدفاتر"><label for="t1">عدم إحضار الكتب والدفاتر المدرسية</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="academic-behavior" id="t2" value="الإهمال في أداء الواجبات المنزلية"><label for="t2">الإهمال المستمر في أداء الواجبات المنزلية</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="academic-behavior" id="t3" value="عدم إكمال الأنشطة الصفية"><label for="t3">عدم إكمال الأنشطة الصفية</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="academic-behavior" id="t4" value="ضعف التركيز والانتباه"><label for="t4">ضعف التركيز والانتباه أثناء الشرح</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="academic-behavior" id="t5" value="عدم المشاركة في الأنشطة الصفية"><label for="t5">عدم المشاركة في الأنشطة الصفية</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="academic-behavior" id="t6" value="الكتابة غير المنظمة والمشوهة"><label for="t6">الكتابة غير المنظمة والمشوهة</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="academic-behavior" id="t7" value="عدم الاستعداد للاختبارات"><label for="t7">عدم الاستعداد للاختبارات والتقييمات</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="academic-behavior" id="t8" value="ضعف في مهارات القراءة"><label for="t8">ضعف في مهارات القراءة</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="academic-behavior" id="t9" value="ضعف في مهارات الكتابة"><label for="t9">ضعف في مهارات الكتابة والإملاء</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="academic-behavior" id="t10" value="صعوبة في فهم المفاهيم الأساسية"><label for="t10">صعوبة في فهم المفاهيم الأساسية</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="academic-behavior" id="t11" value="التراجع الملحوظ في المستوى الدراسي"><label for="t11">التراجع الملحوظ في المستوى الدراسي</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="academic-behavior" id="t12" value="عدم متابعة الدروس السابقة"><label for="t12">عدم متابعة الدروس والمراجعة السابقة</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="academic-behavior" id="t13" value="الغياب المتكرر عن الحصص"><label for="t13">الغياب المتكرر عن الحصص</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="academic-behavior" id="t14" value="عدم الاحتفاظ بالدفاتر منظمة"><label for="t14">عدم الاحتفاظ بالدفاتر والأوراق منظمة</label></div>
+                </div>
+
+                <!-- السلوكيات الاجتماعية -->
+                <div class="behavior-category">
+                    <div class="category-header" style="background: linear-gradient(135deg, #c1292e 0%, #b71c1c 100%);">👥 السلوكيات الاجتماعية</div>
+                    <div class="behavior-item"><input type="checkbox" class="negative-behavior" data-level="3" id="s1" value="الإساءة اللفظية للزملاء"><label for="s1">الإساءة اللفظية للزملاء</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="negative-behavior" data-level="3" id="s2" value="الشجار والمشادات مع الزملاء"><label for="s2">الشجار والمشادات مع الزملاء</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="negative-behavior" data-level="3" id="s3" value="النميمة ونقل الكلام بين الطلبة"><label for="s3">النميمة ونقل الكلام بين الطلبة</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="negative-behavior" data-level="3" id="s4" value="إثارة المشاكل والفتن عمداً"><label for="s4">إثارة المشاكل والفتن بين الطلبة عمداً</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="negative-behavior" data-level="3" id="s5" value="التنمر على الزملاء"><label for="s5">التنمر على الزملاء (لفظي أو جسدي)</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="negative-behavior" data-level="3" id="s6" value="الاستيلاء على ممتلكات الزملاء"><label for="s6">الاستيلاء على ممتلكات الزملاء</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="negative-behavior" data-level="2" id="s7" value="السخرية والاستهزاء بالآخرين"><label for="s7">السخرية والاستهزاء بالآخرين</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="negative-behavior" data-level="1" id="s8" value="العزلة وعدم الاندماج مع الزملاء"><label for="s8">العزلة وعدم الاندماج مع الزملاء</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="negative-behavior" data-level="2" id="s9" value="التكبر والغرور"><label for="s9">التكبر والغرور في التعامل</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="negative-behavior" data-level="3" id="s10" value="عدم احترام المعلمين والإداريين"><label for="s10">عدم احترام المعلمين والإداريين</label></div>
+                </div>
+            </div>
+
+            <div class="section-card" style="border: 3px solid #2e7d32;">
+                <h2 class="section-title" style="color: #2e7d32; border-color: #2e7d32;">⭐ الملاحظات الإيجابية</h2>
+                <div style="background: #e8f5e9; padding: 14px; border-radius: 10px; margin-bottom: 18px; border-right: 4px solid #2e7d32;">
+                    <p style="margin: 0; color: #1b5e20; font-weight: 600;">
+                        تنبيه: يختص كل تقرير بنوع واحد فقط (سلوكي سلبي، أو متابعة تحصيلية، أو ملاحظة إيجابية).
+                    </p>
+                </div>
+
+                <div class="behavior-category" style="border: 2px solid #2e7d32;">
+                    <div class="category-header" style="background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);">⭐ ملاحظات التميز والتحسن</div>
+                    <div class="behavior-item"><input type="checkbox" class="positive-behavior" id="p1" value="طالب متميز في المشاركة الصفية"><label for="p1">طالب متميز في المشاركة الصفية</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="positive-behavior" id="p2" value="يظهر تحسناً ملحوظاً في الأداء"><label for="p2">يظهر تحسناً ملحوظاً في الأداء</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="positive-behavior" id="p3" value="منظم ومرتب في أعماله"><label for="p3">منظم ومرتب في أعماله</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="positive-behavior" id="p4" value="يتعاون مع زملائه بشكل جيد"><label for="p4">يتعاون مع زملائه بشكل جيد</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="positive-behavior" id="p5" value="ملتزم بالواجبات والأنشطة"><label for="p5">ملتزم بالواجبات والأنشطة</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="positive-behavior" id="p6" value="يحتاج إلى التشجيع والتحفيز"><label for="p6">يحتاج إلى التشجيع والتحفيز المستمر</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="positive-behavior" id="p7" value="يبدي اهتماماً واضحاً بالتعلم"><label for="p7">يبدي اهتماماً واضحاً بالتعلم</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="positive-behavior" id="p8" value="محترم في تعامله مع الجميع"><label for="p8">محترم في تعامله مع الجميع</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="positive-behavior" id="p9" value="يساعد زملاءه ويقدم لهم الدعم"><label for="p9">يساعد زملاءه ويقدم لهم الدعم</label></div>
+                    <div class="behavior-item"><input type="checkbox" class="positive-behavior" id="p10" value="نموذج يحتذى به في السلوك"><label for="p10">نموذج يحتذى به في السلوك</label></div>
+                </div>
+            </div>
+
+            <!-- إضافة بند مخصص -->
+            <div class="section-card">
+                <h2 class="section-title">إضافة سلوك أو ملاحظة مخصصة</h2>
+                <div class="custom-behavior-row">
+                    <input type="text" id="customBehaviorInput" placeholder="اكتب سلوكاً أو جانباً غير موجود في القوائم أعلاه..." maxlength="300">
+                    <select id="customBehaviorType" aria-label="نوع البند المخصص">
+                        <option value="negative-behavior">سلوكي سلبي</option>
+                        <option value="academic-behavior">متابعة تحصيلية</option>
+                        <option value="positive-behavior">إيجابي / تميز</option>
+                    </select>
+                    <button type="button" class="btn btn-primary" onclick="addCustomBehavior()">+ إضافة بند</button>
+                </div>
+                <div id="customBehaviorsList" class="custom-list"></div>
+            </div>
+
+            <div class="section-card">
+                <h2 class="section-title">ملاحظات إضافية</h2>
+                <div class="form-group">
+                    <label for="notes">التفاصيل والملاحظات:</label>
+                    <textarea id="notes" rows="4" placeholder="أضف أي ملاحظات أو تفاصيل إضافية..."></textarea>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <h2 class="section-title">الإجراء المتخذ</h2>
+                <div class="form-group">
+                    <label for="action">نوع الإجراء:</label>
+                    <select id="action">
+                        <option value="">اختر الإجراء...</option>
+                        <option value="نصح - الملحق رقم (3)">نصح - الملحق رقم (3)</option>
+                        <option value="تنبيه - الملحق رقم (4)">تنبيه - الملحق رقم (4)</option>
+                        <option value="إنذار وتعهد - الملحق رقم (5) و (6)">إنذار وتعهد - الملحق رقم (5) و (6)</option>
+                        <option value="إحالة للأخصائي الاجتماعي">إحالة للأخصائي الاجتماعي</option>
+                        <option value="إبلاغ ولي الأمر">إبلاغ ولي الأمر</option>
                     </select>
                 </div>
-                <div class="form-group">
-                    <label for="date">التاريخ:</label>
-                    <input type="date" id="date">
-                </div>
             </div>
-            
-            <div id="studentsSection" style="display: none;">
-                <div class="form-group">
-                    <label>اختر الطالب:</label>
-                    <!-- شرح الألوان -->
-                    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px; font-size:0.8rem; align-items:center;">
-                        <span style="color:#666;">📊 الإحصائية:</span>
-                        <span style="background:#ffebee; color:#c1292e; border:1px solid #ffcdd2; padding:2px 8px; border-radius:10px;">⚠️ عدد التقارير السلبية</span>
-                        <span style="background:#e8f5e9; color:#2e7d32; border:1px solid #c8e6c9; padding:2px 8px; border-radius:10px;">⭐ عدد التقارير الإيجابية</span>
-                        <span style="background:#fff8f8; border:1px solid #ffb3b3; padding:2px 8px; border-radius:10px; color:#666;">🔴 له تقارير سلبية</span>
-                        <span style="background:#f7fff7; border:1px solid #a5d6a7; padding:2px 8px; border-radius:10px; color:#666;">🟢 له تقارير إيجابية</span>
-                    </div>
-                    <div class="students-grid" id="studentsGrid"></div>
-                </div>
+
+            <div class="buttons-row">
+                <button type="button" class="btn btn-primary" onclick="generateReport()">📋 إنشاء التقرير</button>
+                <button type="button" class="btn btn-secondary" onclick="printReport()">🖨️ طباعة التقرير</button>
+                <button type="button" class="btn btn-dark" onclick="copyReportText()">📄 نسخ نص التقرير</button>
+                <button type="button" class="btn btn-success" onclick="shareWhatsApp()">📱 إرسال عبر واتساب</button>
+                <button type="button" class="btn btn-success" onclick="openPhoneModal()" style="background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);">📞 إرسال لرقم محدد</button>
+                <button type="button" class="btn btn-warning" id="saveBtn" onclick="saveData()">💾 حفظ التقرير</button>
+                <button type="button" class="btn" onclick="resetForm()">🧹 تقرير جديد</button>
+                <button type="button" class="btn btn-purple" onclick="viewReports()">📊 التقارير المحفوظة</button>
             </div>
-            
-            <div class="form-group">
-                <label for="studentName">الطالب المختار:</label>
-                <input type="text" id="studentName" readonly placeholder="اختر الشعبة أولاً ثم اختر الطالب..." style="background: #f5f5f5; cursor: not-allowed;">
-            </div>
+
+            <div id="reportOutput"></div>
         </div>
-
-        <div class="section-card">
-            <h2 class="section-title">السلوكيات والملاحظات السلبية</h2>
-            
-            <!-- السلوكيات الصفية -->
-            <div class="behavior-category">
-                <div class="category-header" style="background: linear-gradient(135deg, #0277bd 0%, #01579b 100%);">📚 السلوكيات الصفية</div>
-                
-                <div class="behavior-item">
-                    <input type="checkbox" class="negative-behavior" id="b1" value="الحديث الجانبي المستمر أثناء الحصة">
-                    <label for="b1">الحديث الجانبي المستمر أثناء الحصة</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="negative-behavior" id="b2" value="الضحك والقهقهة بلا مبرر">
-                    <label for="b2">الضحك والقهقهة بلا مبرر</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="negative-behavior" id="b3" value="التحرك من المقعد دون استئذان">
-                    <label for="b3">التحرك من المقعد دون استئذان</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="negative-behavior" id="b4" value="اللعب بالأدوات المدرسية أثناء الشرح">
-                    <label for="b4">اللعب بالأدوات المدرسية أثناء الشرح</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="negative-behavior" id="b5" value="التشويش والإزعاج المتعمد">
-                    <label for="b5">التشويش والإزعاج المتعمد</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="negative-behavior" id="b6" value="عدم الإنصات لتوجيهات المعلم">
-                    <label for="b6">عدم الإنصات لتوجيهات المعلم</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="negative-behavior" id="b7" value="المقاطعة المتكررة للمعلم">
-                    <label for="b7">المقاطعة المتكررة للمعلم</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="negative-behavior" id="b8" value="الخروج من الصف دون إذن">
-                    <label for="b8">الخروج من الصف دون إذن</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="negative-behavior" id="b9" value="طلبات الخروج للحمام بشكل متكرر">
-                    <label for="b9">طلبات الخروج للحمام بشكل متكرر في كل حصة</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="negative-behavior" id="b10" value="شرب الماء بشكل مبالغ فيه">
-                    <label for="b10">شرب الماء بشكل مبالغ فيه دون ضرورة</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="negative-behavior" id="b11" value="تناول المأكولات أثناء الحصة">
-                    <label for="b11">تناول المأكولات أو المشروبات أثناء الحصة</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="negative-behavior" id="b12" value="النوم أو وضع الرأس على الطاولة">
-                    <label for="b12">النوم أو وضع الرأس على الطاولة</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="negative-behavior" id="b13" value="الانشغال بالهاتف أو الأجهزة الإلكترونية">
-                    <label for="b13">الانشغال بالهاتف أو الأجهزة الإلكترونية</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="negative-behavior" id="b14" value="التأخر المتكرر عن الحصص">
-                    <label for="b14">التأخر المتكرر عن الحصص</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="negative-behavior" id="b15" value="عدم الالتزام بالزي المدرسي">
-                    <label for="b15">عدم الالتزام بالزي المدرسي</label>
-                </div>
-            </div>
-
-            <!-- الملاحظات التحصيلية -->
-            <div class="behavior-category">
-                <div class="category-header" style="background: linear-gradient(135deg, #f57c00 0%, #ef6c00 100%);">📝 الملاحظات التحصيلية</div>
-                
-                <div class="behavior-item">
-                    <input type="checkbox" class="academic-behavior" id="t1" value="عدم إحضار الكتب والدفاتر">
-                    <label for="t1">عدم إحضار الكتب والدفاتر المدرسية</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="academic-behavior" id="t2" value="الإهمال في أداء الواجبات المنزلية">
-                    <label for="t2">الإهمال المستمر في أداء الواجبات المنزلية</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="academic-behavior" id="t3" value="عدم إكمال الأنشطة الصفية">
-                    <label for="t3">عدم إكمال الأنشطة الصفية</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="academic-behavior" id="t4" value="ضعف التركيز والانتباه">
-                    <label for="t4">ضعف التركيز والانتباه أثناء الشرح</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="academic-behavior" id="t5" value="عدم المشاركة في الأنشطة الصفية">
-                    <label for="t5">عدم المشاركة في الأنشطة الصفية</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="academic-behavior" id="t6" value="الكتابة غير المنظمة والمشوهة">
-                    <label for="t6">الكتابة غير المنظمة والمشوهة</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="academic-behavior" id="t7" value="عدم الاستعداد للاختبارات">
-                    <label for="t7">عدم الاستعداد للاختبارات والتقييمات</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="academic-behavior" id="t8" value="ضعف في مهارات القراءة">
-                    <label for="t8">ضعف في مهارات القراءة</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="academic-behavior" id="t9" value="ضعف في مهارات الكتابة">
-                    <label for="t9">ضعف في مهارات الكتابة والإملاء</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="academic-behavior" id="t10" value="صعوبة في فهم المفاهيم الأساسية">
-                    <label for="t10">صعوبة في فهم المفاهيم الأساسية</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="academic-behavior" id="t11" value="التراجع الملحوظ في المستوى الدراسي">
-                    <label for="t11">التراجع الملحوظ في المستوى الدراسي</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="academic-behavior" id="t12" value="عدم متابعة الدروس السابقة">
-                    <label for="t12">عدم متابعة الدروس والمراجعة السابقة</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="academic-behavior" id="t13" value="الغياب المتكرر عن الحصص">
-                    <label for="t13">الغياب المتكرر عن الحصص</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="academic-behavior" id="t14" value="عدم الاحتفاظ بالدفاتر منظمة">
-                    <label for="t14">عدم الاحتفاظ بالدفاتر والأوراق منظمة</label>
-                </div>
-            </div>
-
-            <!-- السلوكيات الاجتماعية -->
-            <div class="behavior-category">
-                <div class="category-header" style="background: linear-gradient(135deg, #c1292e 0%, #b71c1c 100%);">👥 السلوكيات الاجتماعية</div>
-                
-                <div class="behavior-item">
-                    <input type="checkbox" class="negative-behavior" id="s1" value="الإساءة اللفظية للزملاء">
-                    <label for="s1">الإساءة اللفظية للزملاء</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="negative-behavior" id="s2" value="الشجار والمشادات مع الزملاء">
-                    <label for="s2">الشجار والمشادات مع الزملاء</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="negative-behavior" id="s3" value="النميمة ونقل الكلام بين الطلبة">
-                    <label for="s3">النميمة ونقل الكلام بين الطلبة</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="negative-behavior" id="s4" value="إثارة المشاكل والفتن عمداً">
-                    <label for="s4">إثارة المشاكل والفتن بين الطلبة عمداً</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="negative-behavior" id="s5" value="التنمر على الزملاء">
-                    <label for="s5">التنمر على الزملاء (لفظي أو جسدي)</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="negative-behavior" id="s6" value="الاستيلاء على ممتلكات الزملاء">
-                    <label for="s6">الاستيلاء على ممتلكات الزملاء</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="negative-behavior" id="s7" value="السخرية والاستهزاء بالآخرين">
-                    <label for="s7">السخرية والاستهزاء بالآخرين</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="negative-behavior" id="s8" value="العزلة وعدم الاندماج مع الزملاء">
-                    <label for="s8">العزلة وعدم الاندماج مع الزملاء</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="negative-behavior" id="s9" value="التكبر والغرور">
-                    <label for="s9">التكبر والغرور في التعامل</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="negative-behavior" id="s10" value="عدم احترام المعلمين والإداريين">
-                    <label for="s10">عدم احترام المعلمين والإداريين</label>
-                </div>
-            </div>
-        </div>
-
-        <div class="section-card" style="border: 3px solid #2e7d32;">
-            <h2 class="section-title" style="color: #2e7d32; border-color: #2e7d32;">⭐ الملاحظات الإيجابية</h2>
-            <div style="background: #e8f5e9; padding: 15px; border-radius: 10px; margin-bottom: 20px; border-right: 4px solid #2e7d32;">
-                <p style="margin: 0; color: #1b5e20; font-weight: 600;">
-                    ⚠️ تنبيه: عند اختيار أي ملاحظة إيجابية، لن يمكنك اختيار أي سلوكيات سلبية والعكس صحيح.
-                </p>
-            </div>
-            
-            <div class="behavior-category" style="border: 2px solid #2e7d32;">
-                <div class="category-header" style="background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);">⭐ ملاحظات التميز والتحسن</div>
-                
-                <div class="behavior-item">
-                    <input type="checkbox" class="positive-behavior" id="p1" value="طالب متميز في المشاركة الصفية">
-                    <label for="p1">طالب متميز في المشاركة الصفية</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="positive-behavior" id="p2" value="يظهر تحسناً ملحوظاً في الأداء">
-                    <label for="p2">يظهر تحسناً ملحوظاً في الأداء</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="positive-behavior" id="p3" value="منظم ومرتب في أعماله">
-                    <label for="p3">منظم ومرتب في أعماله</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="positive-behavior" id="p4" value="يتعاون مع زملائه بشكل جيد">
-                    <label for="p4">يتعاون مع زملائه بشكل جيد</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="positive-behavior" id="p5" value="ملتزم بالواجبات والأنشطة">
-                    <label for="p5">ملتزم بالواجبات والأنشطة</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="positive-behavior" id="p6" value="يحتاج إلى التشجيع والتحفيز">
-                    <label for="p6">يحتاج إلى التشجيع والتحفيز المستمر</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="positive-behavior" id="p7" value="يبدي اهتماماً واضحاً بالتعلم">
-                    <label for="p7">يبدي اهتماماً واضحاً بالتعلم</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="positive-behavior" id="p8" value="محترم في تعامله مع الجميع">
-                    <label for="p8">محترم في تعامله مع الجميع</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="positive-behavior" id="p9" value="يساعد زملاءه ويقدم لهم الدعم">
-                    <label for="p9">يساعد زملاءه ويقدم لهم الدعم</label>
-                </div>
-                <div class="behavior-item">
-                    <input type="checkbox" class="positive-behavior" id="p10" value="نموذج يحتذى به في السلوك">
-                    <label for="p10">نموذج يحتذى به في السلوك</label>
-                </div>
-            </div>
-        </div>
-
-        <div class="section-card">
-            <h2 class="section-title">ملاحظات إضافية</h2>
-            <div class="form-group">
-                <label for="notes">التفاصيل والملاحظات:</label>
-                <textarea id="notes" rows="4" placeholder="أضف أي ملاحظات أو تفاصيل إضافية..."></textarea>
-            </div>
-        </div>
-
-        <div class="section-card">
-            <h2 class="section-title">الإجراء المتخذ</h2>
-            <div class="form-group">
-                <label for="action">نوع الإجراء:</label>
-                <select id="action">
-                    <option value="">اختر الإجراء...</option>
-                    <option value="نصح - الملحق رقم (3)">نصح - الملحق رقم (3)</option>
-                    <option value="تنبيه - الملحق رقم (4)">تنبيه - الملحق رقم (4)</option>
-                    <option value="إنذار وتعهد - الملحق رقم (5) و (6)">إنذار وتعهد - الملحق رقم (5) و (6)</option>
-                    <option value="إحالة للأخصائي الاجتماعي">إحالة للأخصائي الاجتماعي</option>
-                    <option value="إبلاغ ولي الأمر">إبلاغ ولي الأمر</option>
-                </select>
-            </div>
-        </div>
-
-        <div class="buttons-row">
-            <button class="btn btn-primary" onclick="generateReport()">
-                📋 إنشاء التقرير
-            </button>
-            <button class="btn btn-secondary" onclick="printReport()">
-                🖨️ طباعة التقرير
-            </button>
-            <button class="btn" onclick="copyReportText()" style="background:#455a64;color:white;">
-                📄 نسخ نص التقرير
-            </button>
-            <button class="btn btn-success" onclick="shareWhatsApp()">
-                📱 إرسال عبر واتساب
-            </button>
-            <button class="btn btn-success" onclick="shareWhatsAppToNumber()" style="background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);">
-                📞 إرسال لرقم محدد
-            </button>
-            <button class="btn btn-warning" onclick="saveData()">
-                💾 حفظ التقرير
-            </button>
-            <button class="btn" onclick="viewReports()" style="background: linear-gradient(135deg, #5e35b1 0%, #7e57c2 100%); color: white;">
-                📊 التقارير المحفوظة
-            </button>
-        </div>
-
-        <div id="reportOutput"></div>
     </div>
+
+    <!-- نافذة إدخال رقم ولي الأمر -->
+    <div id="phoneModal" class="sbt-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="phoneModalTitle">
+        <div class="sbt-modal" style="max-width:440px;">
+            <div class="sbt-modal-header">
+                <h3 id="phoneModalTitle">إرسال عبر واتساب لرقم محدد</h3>
+                <button type="button" class="sbt-modal-close" onclick="closePhoneModal()" aria-label="إغلاق">×</button>
+            </div>
+            <div class="sbt-modal-body">
+                <div class="sbt-field">
+                    <label for="guardianPhoneInput">رقم واتساب ولي الأمر (مع رمز الدولة):</label>
+                    <input type="tel" id="guardianPhoneInput" placeholder="مثال: 96899123456" dir="ltr">
+                </div>
+            </div>
+            <div class="sbt-modal-footer">
+                <button type="button" class="btn btn-sm" onclick="closePhoneModal()">إلغاء</button>
+                <button type="button" class="btn btn-sm btn-success" onclick="confirmWhatsAppToNumber()">إرسال عبر واتساب</button>
+            </div>
+        </div>
     </div>
-    <!-- نهاية التطبيق الرئيسي -->
 
     <script>
-        // لا يوضع رمز الدخول داخل الملف؛ يتحقق منه الخادم ويحفظ في الجلسة مؤقتاً.
+        const GOOGLE_SHEET_URL = SBT.config.GOOGLE_SHEET_URL;
 
-        // وظيفة تسجيل الدخول
-        async function login() {
-            const employeeId = document.getElementById('employeeId').value.trim();
-            const errorMessage = document.getElementById('errorMessage');
-            
-            if (!employeeId) return;
-            try {
-              const result = await SBT.request(GOOGLE_SHEET_URL, 'list', {}, employeeId);
-              if (!result.success) throw new Error(result.error || 'unauthorized');
-                // تسجيل دخول ناجح
-                document.getElementById('loginPage').classList.add('hidden');
-                document.getElementById('mainApp').classList.add('show');
-                
-                // حفظ حالة تسجيل الدخول
-                sessionStorage.setItem('isLoggedIn', 'true');
-                sessionStorage.setItem('accessCode', employeeId);
-                
-                showToast('✅ مرحباً بك في النظام');
-            } catch (_) {
-                // خطأ في الرقم الوظيفي
-                errorMessage.classList.add('show');
-                document.getElementById('employeeId').value = '';
-                document.getElementById('employeeId').focus();
-                
-                setTimeout(() => {
-                    errorMessage.classList.remove('show');
-                }, 3000);
-            }
-        }
-
-        // التحقق من حالة تسجيل الدخول عند تحميل الصفحة
-        window.addEventListener('load', function() {
-            if (sessionStorage.getItem('isLoggedIn') === 'true' && sessionStorage.getItem('accessCode')) {
-                document.getElementById('loginPage').classList.add('hidden');
-                document.getElementById('mainApp').classList.add('show');
-            }
-        });
-
-        // السماح بالدخول بزر Enter
-        document.addEventListener('DOMContentLoaded', function() {
-            document.getElementById('employeeId').addEventListener('keypress', function(event) {
-                if (event.key === 'Enter') {
-                    login();
-                }
-            });
-        });
-        // بيانات الطلاب
-        const studentsData = {
+        // قائمة احتياطية تُستخدم فقط إذا لم تُعدّ ورقة SBT_Students على الخادم بعد.
+        // بعد تعبئة ورقة SBT_Students في Google Sheets يمكن تفريغ هذا الكائن لحماية الخصوصية.
+        const FALLBACK_STUDENTS = {
             "الخامس/1": [
                 "أحمد بن صالح بن خميس أحمد المزروعي",
                 "أحمد بن علي بن عبدالله حامد البلوشي",
@@ -1220,80 +903,212 @@
             ]
         };
 
-        // تعيين التاريخ الحالي
-        document.getElementById('date').value = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Muscat',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+        let studentsDirectory = {};
+        let studentPhones = {};
+        let cachedRecords = null;
+        let customCounter = 0;
 
-        // كل تقرير يختص بنوع واحد من المتابعة.
-        document.addEventListener('DOMContentLoaded', () => {
-          const boxes = [...document.querySelectorAll('.negative-behavior,.positive-behavior,.academic-behavior')];
-          boxes.forEach(box => box.addEventListener('change', () => {
-            const selected = boxes.find(b=>b.checked);
-            boxes.forEach(b=>{b.disabled=!!selected && b.className!==selected.className;b.parentElement.style.opacity=b.disabled?'0.5':'1';});
-          }));
-        });
-        function getReportType(){return document.querySelector('.academic-behavior:checked')?'academic':isPositiveReport()?'positive':'negative';}
+        function normalizeFallbackDirectory() {
+            const dir = {};
+            Object.keys(FALLBACK_STUDENTS).forEach(cls => {
+                dir[cls] = FALLBACK_STUDENTS[cls].map(name => ({ name, phone: '' }));
+            });
+            return dir;
+        }
 
-        // تحميل قائمة الطلاب عند اختيار الشعبة
-        // ضع رابط Web App هنا
-        const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwIR8Utx0pbm02LfF45HR1JmUkgXSZwfGE7xS29Opypii9KUbp1NgET2ShwyOaewNY/exec';
+        function populateClassDropdown() {
+            const select = document.getElementById('className');
+            const prev = select.value;
+            select.innerHTML = '<option value="">⚠️ اختر الشعبة أولاً...</option>';
+            Object.keys(studentsDirectory).forEach(cls => {
+                const opt = document.createElement('option');
+                opt.value = cls;
+                opt.textContent = cls.replace('/', ' ');
+                select.appendChild(opt);
+            });
+            if (prev && studentsDirectory[prev]) select.value = prev;
+        }
 
-        // تخزين إحصائيات الطلاب مؤقتاً
-        let studentsStats = {};
+        async function loadStudentsDirectory() {
+            studentsDirectory = normalizeFallbackDirectory();
+            studentPhones = {};
+            populateClassDropdown();
+            const note = document.getElementById('studentsSourceNote');
+            try {
+                const res = await SBT.request(GOOGLE_SHEET_URL, 'students');
+                if (res.configured && res.students && Object.keys(res.students).length > 0) {
+                    studentsDirectory = res.students;
+                    Object.values(studentsDirectory).forEach(list => {
+                        list.forEach(item => {
+                            if (item.phone) studentPhones[item.name] = item.phone;
+                        });
+                    });
+                    populateClassDropdown();
+                    if (note) note.textContent = 'قائمة الطلبة: محمّلة من ورقة Google Sheets';
+                    if (document.getElementById('className').value) loadStudents();
+                    return;
+                }
+            } catch (_) {
+                // متوافق مع النسخ الأقدم من Code.gs قبل تفعيل ورقة SBT_Students
+            }
+            if (note) note.textContent = '';
+        }
 
-        let studentsRequestVersion = 0;
+        async function login() {
+            const employeeInput = document.getElementById('employeeId');
+            const loginBtn = document.getElementById('loginBtn');
+            const errorMessage = document.getElementById('errorMessage');
+            const employeeId = employeeInput.value.trim();
 
-        async function loadStudents() {
-            const version = ++studentsRequestVersion;
-            const className = document.getElementById('className').value;
-            const studentsSection = document.getElementById('studentsSection');
-            const studentsGrid = document.getElementById('studentsGrid');
-            const studentNameInput = document.getElementById('studentName');
-            
-            if (!className) {
-                studentsSection.style.display = 'none';
-                studentNameInput.value = '';
+            if (!employeeId) return;
+            loginBtn.disabled = true;
+            loginBtn.textContent = 'جاري التحقق...';
+            errorMessage.classList.remove('show');
+
+            try {
+                const result = await SBT.request(GOOGLE_SHEET_URL, 'list', {}, employeeId);
+                if (!result.success) throw new Error(result.error || 'unauthorized');
+
+                cachedRecords = result.records || [];
+                sessionStorage.setItem('isLoggedIn', 'true');
+                sessionStorage.setItem('accessCode', employeeId);
+
+                document.getElementById('loginPage').classList.add('hidden');
+                document.getElementById('mainApp').classList.add('show');
+                SBT.showToast('✅ مرحباً بك في النظام');
+                loadStudentsDirectory();
+            } catch (err) {
+                errorMessage.textContent = err.message || 'تعذر الدخول؛ تحقق من رمز الدخول والاتصال وإعداد الخادم.';
+                errorMessage.classList.add('show');
+                employeeInput.value = '';
+                employeeInput.focus();
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'دخول النظام';
+            }
+        }
+
+        function syncCheckboxLocking() {
+            const boxes = [...document.querySelectorAll('.negative-behavior, .positive-behavior, .academic-behavior')];
+            const selected = boxes.find(b => b.checked);
+            boxes.forEach(b => {
+                b.disabled = Boolean(selected) && b.className !== selected.className;
+                if (b.parentElement) b.parentElement.style.opacity = b.disabled ? '0.5' : '1';
+            });
+        }
+
+        function addCustomBehavior() {
+            const input = document.getElementById('customBehaviorInput');
+            const typeSelect = document.getElementById('customBehaviorType');
+            const text = input.value.trim();
+            if (!text) {
+                SBT.showToast('⚠️ اكتب نص السلوك أو الملاحظة أولاً');
                 return;
             }
-            
-            const students = studentsData[className] || [];
-            studentsGrid.innerHTML = '<div class="loading-stats">⏳ جاري تحميل الإحصائيات...</div>';
-            studentsSection.style.display = 'block';
-            studentNameInput.value = '';
+            const activeBox = document.querySelector('.negative-behavior:checked, .positive-behavior:checked, .academic-behavior:checked');
+            const cls = activeBox ? activeBox.className : typeSelect.value;
 
-            // جلب الإحصائيات أولاً
-            const stats = await fetchStudentsStats(className);
-            if(version !== studentsRequestVersion) return;
-            studentsStats = stats;
+            customCounter += 1;
+            const id = `custom_${customCounter}`;
+            const row = document.createElement('div');
+            row.className = 'behavior-item';
+
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.className = cls;
+            cb.id = id;
+            cb.value = text;
+            cb.checked = true;
+            cb.addEventListener('change', syncCheckboxLocking);
+
+            const lbl = document.createElement('label');
+            lbl.htmlFor = id;
+            lbl.textContent = text;
+
+            const removeBtn = document.createElement('button');
+            removeBtn.type = 'button';
+            removeBtn.className = 'btn btn-sm';
+            removeBtn.textContent = 'حذف';
+            removeBtn.onclick = () => {
+                row.remove();
+                syncCheckboxLocking();
+            };
+
+            row.append(cb, lbl, removeBtn);
+            document.getElementById('customBehaviorsList').appendChild(row);
+            input.value = '';
+            syncCheckboxLocking();
+            SBT.showToast('✅ تمت إضافة البند المخصص');
+        }
+
+        function computeStatsForClass(records, className) {
+            const stats = {};
+            (records || []).forEach(r => {
+                if ((r.className || '').replace(' ', '/') !== className) return;
+                stats[r.studentName] ||= { neg: 0, pos: 0, acad: 0 };
+                if (r.reportType === 'academic') stats[r.studentName].acad++;
+                else if (r.isPositive || r.reportType === 'positive') stats[r.studentName].pos++;
+                else stats[r.studentName].neg++;
+            });
+            return stats;
+        }
+
+        function renderStudentsGrid(className, stats) {
+            const students = studentsDirectory[className] || [];
+            const studentsGrid = document.getElementById('studentsGrid');
+            const studentNameInput = document.getElementById('studentName');
+            const currentSelected = studentNameInput.value;
 
             studentsGrid.innerHTML = '';
-            
-            students.forEach(student => {
-                const stat = studentsStats[student] || { neg: 0, pos: 0 };
-                const total = stat.neg + stat.pos;
+            students.forEach(entry => {
+                const student = entry.name;
+                const stat = stats[student] || { neg: 0, pos: 0, acad: 0 };
+                const total = stat.neg + stat.pos + stat.acad;
 
-                // تحديد لون الشريحة
                 let chipClass = 'student-chip';
-                if (stat.neg > 0 && stat.pos > 0) chipClass += ' has-both';
+                const kinds = [stat.neg > 0, stat.pos > 0, stat.acad > 0].filter(Boolean).length;
+                if (kinds > 1) chipClass += ' has-both';
                 else if (stat.neg > 0) chipClass += ' has-negative';
+                else if (stat.acad > 0) chipClass += ' has-academic';
                 else if (stat.pos > 0) chipClass += ' has-positive';
-
-                // بناء شارات الإحصائية
-                let badgesHTML = '';
-                if (stat.neg > 0 || stat.pos > 0) {
-                    badgesHTML = `<div class="stat-badges">`;
-                    if (stat.neg > 0)
-                        badgesHTML += `<span class="stat-badge neg">⚠️ ${stat.neg}</span>`;
-                    if (stat.pos > 0)
-                        badgesHTML += `<span class="stat-badge pos">⭐ ${stat.pos}</span>`;
-                    badgesHTML += `</div>`;
-                }
+                if (currentSelected === student) chipClass += ' selected';
 
                 const chip = document.createElement('div');
                 chip.className = chipClass;
-                chip.innerHTML = `<div style="font-size:0.9rem; line-height:1.3;">${student}</div>${badgesHTML}`;
+                chip.dataset.student = student;
                 chip.title = total > 0
-                    ? `${student}\nسلبي: ${stat.neg} | إيجابي: ${stat.pos} | المجموع: ${total}`
+                    ? `${student}\nسلبي: ${stat.neg} | تحصيلي: ${stat.acad} | إيجابي: ${stat.pos}`
                     : student;
+
+                const nameDiv = document.createElement('div');
+                nameDiv.style.fontSize = '0.9rem';
+                nameDiv.style.lineHeight = '1.3';
+                nameDiv.textContent = student;
+                chip.appendChild(nameDiv);
+
+                if (total > 0) {
+                    const badges = document.createElement('div');
+                    badges.className = 'stat-badges';
+                    if (stat.neg > 0) {
+                        const b = document.createElement('span');
+                        b.className = 'stat-badge neg';
+                        b.textContent = `⚠️ ${stat.neg}`;
+                        badges.appendChild(b);
+                    }
+                    if (stat.acad > 0) {
+                        const b = document.createElement('span');
+                        b.className = 'stat-badge acad';
+                        b.textContent = `📘 ${stat.acad}`;
+                        badges.appendChild(b);
+                    }
+                    if (stat.pos > 0) {
+                        const b = document.createElement('span');
+                        b.className = 'stat-badge pos';
+                        b.textContent = `⭐ ${stat.pos}`;
+                        badges.appendChild(b);
+                    }
+                    chip.appendChild(badges);
+                }
 
                 chip.onclick = function() {
                     document.querySelectorAll('.student-chip').forEach(c => c.classList.remove('selected'));
@@ -1304,102 +1119,121 @@
             });
         }
 
-        function viewReports() {
-            window.location.href = 'reports.html';
+        async function ensureRecordsLoaded(force = false) {
+            if (!force && Array.isArray(cachedRecords)) return cachedRecords;
+            const res = await SBT.request(GOOGLE_SHEET_URL, 'list');
+            cachedRecords = res.records || [];
+            return cachedRecords;
         }
 
-        function getSelectedBehaviors() {
-            const behaviors = [];
-            const allCheckboxes = document.querySelectorAll('.negative-behavior:checked, .positive-behavior:checked, .academic-behavior:checked');
-            allCheckboxes.forEach(cb => {
-                behaviors.push(cb.value);
-            });
-            return behaviors;
+        async function refreshStatsCache() {
+            const btn = document.getElementById('refreshStatsBtn');
+            if (btn) btn.disabled = true;
+            try {
+                await ensureRecordsLoaded(true);
+                const cls = document.getElementById('className').value;
+                if (cls) renderStudentsGrid(cls, computeStatsForClass(cachedRecords, cls));
+                SBT.showToast('✅ تم تحديث الإحصائيات');
+            } catch (_) {
+                SBT.showToast('❌ تعذر تحديث الإحصائيات');
+            } finally {
+                if (btn) btn.disabled = false;
+            }
         }
 
-        function isPositiveReport() {
-            const positiveCheckboxes = document.querySelectorAll('.positive-behavior:checked');
-            return positiveCheckboxes.length > 0;
-        }
-
-        function getBehaviorLevel(behavior) { return SBT.level(behavior); }
-        function escapeReportHTML(value = '') {
-            return String(value).replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
-        }
-
-        function generateReport() {
+        async function loadStudents() {
             const className = document.getElementById('className').value;
-            const studentName = document.getElementById('studentName').value;
-            const date = document.getElementById('date').value;
-            const behaviors = getSelectedBehaviors();
-            const notes = document.getElementById('notes').value;
-            const action = document.getElementById('action').value;
-            const isPositive = isPositiveReport();
+            const studentsSection = document.getElementById('studentsSection');
+            const studentNameInput = document.getElementById('studentName');
 
-            if (!studentName || !date || behaviors.length === 0) {
-                showToast('⚠️ يرجى إكمال جميع الحقول المطلوبة');
+            if (!className) {
+                studentsSection.style.display = 'none';
+                studentNameInput.value = '';
                 return;
             }
 
-            const formattedDate = new Date(date).toLocaleDateString('ar-EG', {
-                year: 'numeric', 
-                month: '2-digit', 
-                day: '2-digit'
-            });
+            studentNameInput.value = '';
+            studentsSection.style.display = 'block';
 
-            const academic = getReportType()==='academic';
-            const reportTitle = academic ? 'تقرير متابعة تحصيلية وخطة دعم' : isPositive ? 'تقرير تقدير وتميّز طلابي' : 'تقرير متابعة سلوكية وتربوية';
-            const behaviorTitle = academic ? 'مهارات وجوانب تحتاج إلى متابعة' : isPositive ? 'جوانب التميّز والإيجابيات' : 'الملاحظات السلوكية المرصودة';
-            const safeName = escapeReportHTML(studentName), safeClass = escapeReportHTML(className || 'غير محدد');
-            const itemsHTML = behaviors.map((behavior,index) => `
-                <div class="report-item"><span class="report-item-index">${index + 1}</span><span>${escapeReportHTML(behavior)}</span></div>`).join('');
-            let reportHTML = `
-<article class="student-report ${isPositive ? 'positive' : 'negative'}" aria-label="${reportTitle}">
-  <header class="report-top">
-    <div class="report-mark">${isPositive ? '⭐' : '📋'}</div>
-    <div class="report-heading"><h2>${reportTitle}</h2><p>مادة اللغة العربية – الصف الخامس الأساسي</p></div>
-    <span class="report-kind">${academic ? 'متابعة تحصيلية' : isPositive ? 'تقرير إيجابي' : 'متابعة تربوية'}</span>
-  </header>
-  <section class="report-meta">
-    <div class="meta-card"><small>اسم الطالب</small><strong>${safeName}</strong></div>
-    <div class="meta-card"><small>الشعبة</small><strong>${safeClass}</strong></div>
-    <div class="meta-card"><small>التاريخ</small><strong>${formattedDate}</strong></div>
-  </section>
-  <section class="report-section"><div class="report-section-title">${behaviorTitle}</div><div class="report-items">${itemsHTML}</div></section>`;
+            // عرض القائمة فوراً دون انتظار الشبكة
+            renderStudentsGrid(className, computeStatsForClass(cachedRecords || [], className));
 
-            if (notes) reportHTML += `<section class="report-section"><div class="report-section-title">ملاحظات المعلم</div><div class="report-text">${escapeReportHTML(notes)}</div></section>`;
-            if (!isPositive && action) reportHTML += `<section class="report-section"><div class="report-section-title">الإجراء التربوي المتخذ</div><div class="report-text">${escapeReportHTML(action)}</div></section>`;
+            if (!Array.isArray(cachedRecords)) {
+                try {
+                    const records = await ensureRecordsLoaded(false);
+                    if (document.getElementById('className').value === className) {
+                        renderStudentsGrid(className, computeStatsForClass(records, className));
+                    }
+                } catch (_) {
+                    SBT.showToast('❌ تعذر تحميل الإحصائيات');
+                }
+            }
+        }
 
-            reportHTML += `<div class="report-message">${isPositive
-              ? 'نثمّن هذا الأداء المتميّز، ونشكر الأسرة على دعمها المستمر، مع تمنياتنا للطالب بمزيد من النجاح.'
-              : 'نأمل تعاون الأسرة في متابعة الطالب وتعزيز السلوك الإيجابي، بما يسهم في تقدمه الدراسي والتربوي.'}</div>
-  <div class="report-signatures"><div><div class="signature-line"></div><strong>توقيع المعلم</strong></div><div><div class="signature-line"></div><strong>توقيع ولي الأمر</strong></div></div>
-  <footer class="report-credit">إعداد ومتابعة: <strong>الأستاذ خليل البلوشي</strong></footer>
-</article>`;
+        function getSelectedBehaviors() {
+            return [...document.querySelectorAll('.negative-behavior:checked, .positive-behavior:checked, .academic-behavior:checked')]
+                .map(cb => cb.value);
+        }
 
+        function getReportType() {
+            if (document.querySelector('.academic-behavior:checked')) return 'academic';
+            if (document.querySelector('.positive-behavior:checked')) return 'positive';
+            return 'negative';
+        }
+
+        function collectCurrentReport() {
+            const reportType = getReportType();
+            return {
+                className: document.getElementById('className').value,
+                studentName: document.getElementById('studentName').value,
+                date: document.getElementById('date').value,
+                behaviors: getSelectedBehaviors(),
+                notes: document.getElementById('notes').value.trim(),
+                actionTaken: document.getElementById('action').value,
+                reportType,
+                isPositive: reportType === 'positive'
+            };
+        }
+
+        function generateReport() {
+            const report = collectCurrentReport();
+            if (!report.studentName || !report.date || report.behaviors.length === 0) {
+                SBT.showToast('⚠️ يرجى اختيار الطالب والتاريخ وتحديد سلوك واحد على الأقل');
+                return false;
+            }
             const reportDiv = document.getElementById('reportOutput');
-            reportDiv.innerHTML = reportHTML;
+            reportDiv.innerHTML = SBT.renderStudentReportHTML(report);
             reportDiv.classList.add('show');
-
-            showToast('✅ تم إنشاء التقرير بنجاح');
+            SBT.showToast('✅ تم إنشاء التقرير بنجاح');
+            return true;
         }
 
         async function copyReportText() {
             const reportDiv = document.getElementById('reportOutput');
-            if (!reportDiv.classList.contains('show')) { showToast('⚠️ يرجى إنشاء التقرير أولاً'); return; }
-            const text = reportDiv.innerText.trim();
-            try { await navigator.clipboard.writeText(text); }
-            catch (_) {
-                const area=document.createElement('textarea'); area.value=text; area.style.position='fixed'; area.style.opacity='0';
-                document.body.appendChild(area); area.select(); document.execCommand('copy'); area.remove();
+            if (!reportDiv.classList.contains('show')) {
+                SBT.showToast('⚠️ يرجى إنشاء التقرير أولاً');
+                return;
             }
-            showToast('✅ تم نسخ نص التقرير');
+            const text = reportDiv.innerText.trim();
+            try {
+                await navigator.clipboard.writeText(text);
+            } catch (_) {
+                const area = document.createElement('textarea');
+                area.value = text;
+                area.style.position = 'fixed';
+                area.style.opacity = '0';
+                document.body.appendChild(area);
+                area.select();
+                document.execCommand('copy');
+                area.remove();
+            }
+            SBT.showToast('✅ تم نسخ نص التقرير');
         }
 
         function printReport() {
             const reportDiv = document.getElementById('reportOutput');
             if (!reportDiv.classList.contains('show')) {
-                showToast('⚠️ يرجى إنشاء التقرير أولاً');
+                SBT.showToast('⚠️ يرجى إنشاء التقرير أولاً');
                 return;
             }
             const ready = document.fonts ? document.fonts.ready : Promise.resolve();
@@ -1409,301 +1243,129 @@
         function shareWhatsApp() {
             const reportDiv = document.getElementById('reportOutput');
             if (!reportDiv.classList.contains('show')) {
-                showToast('⚠️ يرجى إنشاء التقرير أولاً');
+                SBT.showToast('⚠️ يرجى إنشاء التقرير أولاً');
                 return;
             }
-
-            const studentName = document.getElementById('studentName').value;
-            const className = document.getElementById('className').value;
-            const date = document.getElementById('date').value;
-            const behaviors = getSelectedBehaviors();
-            const notes = document.getElementById('notes').value;
-            const action = document.getElementById('action').value;
-            const isPositive = isPositiveReport();
-
-            // تحقق من البيانات
-            if (!studentName || !date || behaviors.length === 0) {
-                showToast('⚠️ يرجى إكمال البيانات المطلوبة');
+            const report = collectCurrentReport();
+            if (!report.studentName || !report.date || report.behaviors.length === 0) {
+                SBT.showToast('⚠️ يرجى إكمال البيانات المطلوبة');
                 return;
             }
-
-            const formattedDate = new Date(date).toLocaleDateString('ar-EG', {
-                year: 'numeric', 
-                month: 'long', 
-                day: 'numeric'
-            });
-
-            // إنشاء رسالة نصية منسقة للواتساب
-            let message = '';
-
-            if (isPositive) {
-                // رسالة للتقرير الإيجابي
-                message = `━━━━━━━━━━
-⭐ *تقرير تقدير وتميز طلابي*
-━━━━━━━━━━
-📅 *التاريخ:* ${formattedDate}
-🏫 *الشعبة:* ${className || 'غير محدد'}
-👤 *الطالب:* ${studentName}
-━━━━━━━━━━
-✨ *نقاط التميز والإيجابيات:*
-━━━━━━━━━━
-`;
-
-                behaviors.forEach((behavior, index) => {
-                    message += `${index + 1}. ⭐ ${behavior}\n\n`;
-                });
-
-            } else {
-                // رسالة للتقرير السلبي
-                message = `━━━━━━━━━━
-📋 *تقرير متابعة الطالب*
-━━━━━━━━━━
-📅 *التاريخ:* ${formattedDate}
-🏫 *الشعبة:* ${className || 'غير محدد'}
-👤 *الطالب:* ${studentName}
-━━━━━━━━━━
-📌 *الجوانب المرصودة:*
-━━━━━━━━━━
-`;
-
-                behaviors.forEach((behavior, index) => {
-                    const level = getReportType()==='academic' ? 0 : getBehaviorLevel(behavior);
-                    let badge = '';
-                    
-                    if (level === 1) badge = '🔵 نصح';
-                    else if (level === 2) badge = '🟠 تنبيه';
-                    else if(level===3) badge = '🔴 إنذار';
-                    else badge = '📘 متابعة تحصيلية';
-                    
-                    message += `${index + 1}. ${badge}\n   ${behavior}\n\n`;
-                });
-            }
-
-            if (notes) {
-                message += `━━━━━━━━━━
-📝 *الملاحظات:*
-━━━━━━━━━━
-${notes}
-
-`;
-            }
-
-            if (!isPositive && action) {
-                message += `━━━━━━━━━━
-⚖️ *الإجراء المتخذ:*
-━━━━━━━━━━
-${action}
-
-`;
-            }
-
-            if (isPositive) {
-                message += `━━━━━━━━━━
-نشكركم على دعمكم المستمر لابنكم/ابنتكم
-ونتمنى له/لها مزيداً من التفوق والتميز 🌟
-━━━━━━━━━━`;
-            }
-
-            // دالة لفتح واتساب حسب نوع الجهاز
-            function openWhatsApp(message) {
-                openWhatsAppSmart(message);
-            }
-
-            // إنشاء رابط واتساب
-            openWhatsApp(message);
+            const message = SBT.buildWhatsAppMessage(report, { includeGreeting: false });
+            SBT.openWhatsAppSmart(message);
         }
 
-        function shareWhatsAppToNumber() {
+        function openPhoneModal() {
             const reportDiv = document.getElementById('reportOutput');
             if (!reportDiv.classList.contains('show')) {
-                showToast('⚠️ يرجى إنشاء التقرير أولاً');
+                SBT.showToast('⚠️ يرجى إنشاء التقرير أولاً');
                 return;
             }
-
-            // طلب رقم الهاتف
-            const phoneNumber = prompt('أدخل رقم واتساب ولي الأمر (مع رمز الدولة):\nمثال: 96899123456');
-            
-            if (!phoneNumber) {
-                return;
-            }
-
-            // إزالة المسافات والرموز
-            const cleanNumber = phoneNumber.replace(/[\s\-\+\(\)]/g, '');
-
             const studentName = document.getElementById('studentName').value;
-            const className = document.getElementById('className').value;
-            const date = document.getElementById('date').value;
-            const behaviors = getSelectedBehaviors();
-            const notes = document.getElementById('notes').value;
-            const action = document.getElementById('action').value;
-            const isPositive = isPositiveReport();
+            const input = document.getElementById('guardianPhoneInput');
+            input.value = studentPhones[studentName] || '';
+            document.getElementById('phoneModal').classList.add('open');
+            input.focus();
+        }
 
-            // تحقق من البيانات
-            if (!studentName || !date || behaviors.length === 0) {
-                showToast('⚠️ يرجى إكمال البيانات المطلوبة');
+        function closePhoneModal() {
+            document.getElementById('phoneModal').classList.remove('open');
+        }
+
+        function confirmWhatsAppToNumber() {
+            const phone = document.getElementById('guardianPhoneInput').value.replace(/[\s\-\+\(\)]/g, '');
+            if (!phone) {
+                SBT.showToast('⚠️ أدخل رقم هاتف صحيح');
                 return;
             }
+            const report = collectCurrentReport();
+            if (!report.studentName || !report.date || report.behaviors.length === 0) {
+                SBT.showToast('⚠️ يرجى إكمال البيانات المطلوبة');
+                return;
+            }
+            closePhoneModal();
+            const message = SBT.buildWhatsAppMessage(report, { includeGreeting: true });
+            SBT.openWhatsAppSmart(message, phone);
+        }
 
-            const formattedDate = new Date(date).toLocaleDateString('ar-EG', {
-                year: 'numeric', 
-                month: 'long', 
-                day: 'numeric'
+        async function saveData() {
+            const report = collectCurrentReport();
+            if (!report.className || !report.studentName || !report.date || !report.behaviors.length) {
+                SBT.showToast('⚠️ أكمل الشعبة والطالب والتاريخ والسلوك');
+                return;
+            }
+            const button = document.getElementById('saveBtn');
+            if (button) button.disabled = true;
+            SBT.showToast('⏳ جاري الحفظ والتحقق...');
+            try {
+                const result = await SBT.request(GOOGLE_SHEET_URL, 'create', report);
+                if (!result.success) throw new Error(result.error || 'فشل الحفظ');
+
+                const savedRecord = result.record || {
+                    ...report,
+                    id: result.id || String(Date.now()),
+                    timestamp: new Date().toISOString()
+                };
+                if (Array.isArray(cachedRecords)) cachedRecords.push(savedRecord);
+                else cachedRecords = [savedRecord];
+
+                renderStudentsGrid(report.className, computeStatsForClass(cachedRecords, report.className));
+                SBT.showToast('✅ تم حفظ التقرير بنجاح');
+            } catch (e) {
+                SBT.showToast(`❌ ${e.message || 'تعذر الحفظ'}`);
+            } finally {
+                if (button) button.disabled = false;
+            }
+        }
+
+        function resetForm() {
+            document.querySelectorAll('.negative-behavior, .positive-behavior, .academic-behavior').forEach(cb => {
+                cb.checked = false;
+                cb.disabled = false;
+                if (cb.parentElement) cb.parentElement.style.opacity = '1';
+            });
+            document.getElementById('customBehaviorsList').innerHTML = '';
+            document.getElementById('notes').value = '';
+            document.getElementById('action').value = '';
+            document.getElementById('date').value = SBT.todayISO();
+            const reportDiv = document.getElementById('reportOutput');
+            reportDiv.innerHTML = '';
+            reportDiv.classList.remove('show');
+            SBT.showToast('🧹 تم تفريغ الحقول لإنشاء تقرير جديد');
+        }
+
+        function viewReports() {
+            window.location.href = 'reports.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('date').value = SBT.todayISO();
+            document.querySelectorAll('.negative-behavior, .positive-behavior, .academic-behavior')
+                .forEach(box => box.addEventListener('change', syncCheckboxLocking));
+
+            document.getElementById('employeeId').addEventListener('keydown', event => {
+                if (event.key === 'Enter') login();
             });
 
-            // إنشاء رسالة نصية منسقة للواتساب
-            let message = '';
+            document.getElementById('customBehaviorInput').addEventListener('keydown', event => {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    addCustomBehavior();
+                }
+            });
 
-            if (isPositive) {
-                // رسالة إيجابية لولي الأمر
-                message = `السلام عليكم ورحمة الله وبركاته
-ولي أمر الطالب/ة: *${studentName}*
-يسرنا أن نبلغكم بتميز ابنكم/ابنتكم 🌟
-━━━━━━━━━━
-⭐ *تقرير تقدير وتميز طلابي*
-━━━━━━━━━━
-📅 *التاريخ:* ${formattedDate}
-🏫 *الشعبة:* ${className || 'غير محدد'}
-━━━━━━━━━━
-✨ *نقاط التميز والإيجابيات:*
-━━━━━━━━━━
-`;
+            document.getElementById('phoneModal').addEventListener('click', event => {
+                if (event.target.id === 'phoneModal') closePhoneModal();
+            });
+        });
 
-                behaviors.forEach((behavior, index) => {
-                    message += `${index + 1}. ⭐ ${behavior}\n\n`;
-                });
-
-            } else {
-                // رسالة سلبية لولي الأمر
-                message = `السلام عليكم ورحمة الله وبركاته
-ولي أمر الطالب/ة: *${studentName}*
-━━━━━━━━━━
-📋 *تقرير متابعة الطالب*
-━━━━━━━━━━
-📅 *التاريخ:* ${formattedDate}
-🏫 *الشعبة:* ${className || 'غير محدد'}
-━━━━━━━━━━
-📌 *الجوانب المرصودة:*
-━━━━━━━━━━
-`;
-
-                behaviors.forEach((behavior, index) => {
-                    const level = getReportType()==='academic' ? 0 : getBehaviorLevel(behavior);
-                    let badge = '';
-                    
-                    if (level === 1) badge = '🔵 نصح';
-                    else if (level === 2) badge = '🟠 تنبيه';
-                    else if(level===3) badge = '🔴 إنذار';
-                    else badge = '📘 متابعة تحصيلية';
-                    
-                    message += `${index + 1}. ${badge}\n   ${behavior}\n\n`;
-                });
+        window.addEventListener('load', () => {
+            if (sessionStorage.getItem('isLoggedIn') === 'true' && sessionStorage.getItem('accessCode')) {
+                document.getElementById('loginPage').classList.add('hidden');
+                document.getElementById('mainApp').classList.add('show');
+                loadStudentsDirectory();
             }
-
-            if (notes) {
-                message += `━━━━━━━━━━
-📝 *الملاحظات:*
-━━━━━━━━━
-${notes}
-
-`;
-            }
-
-            if (!isPositive && action) {
-                message += `━━━━━━━━━━
-⚖️ *الإجراء المتخذ:*
-━━━━━━━━━━
-${action}
-
-`;
-            }
-
-            if (isPositive) {
-              message += `━━━━━━━━━━
-
-نشكركم على دعمكم المستمر لابنكم/ابنتكم
-ونتمنى له/لها مزيداً من التفوق والتميز 🌟
-بارك الله فيكم وفي جهودكم معنا.
-━━━━━━━━━━`;
-            } else {
-                message += `
-نرجو منكم التعاون معنا لتحسين سلوك الطالب/ة.
-شكراً لكم.`;
-            }
-
-            openWhatsAppSmart(message, cleanNumber);
-        }
-
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3000);
-        }
+        });
     </script>
-<script>
-/* طبقة الاتصال المحسنة — الأستاذ خليل البلوشي */
-function openWhatsAppSmart(message, phone=''){
-  const text=encodeURIComponent(message), number=String(phone).replace(/\D/g,'');
-  const query=`${number ? `phone=${number}&` : ''}text=${text}`;
-  const ua=navigator.userAgent || '';
-  const isAndroid=/Android/i.test(ua);
-  const isAppleMobile=/iPhone|iPad|iPod/i.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
-  const fallback=number ? `https://wa.me/${number}?text=${text}` : `https://wa.me/?text=${text}`;
-  if(isAndroid || isAppleMobile){
-    let timer;
-    const cancel=()=>{ if(document.hidden && timer) clearTimeout(timer); };
-    document.addEventListener('visibilitychange',cancel,{once:true});
-    timer=setTimeout(()=>{ if(!document.hidden) window.location.href=fallback; },1600);
-    window.location.href=isAndroid
-      ? `intent://send?${query}#Intent;scheme=whatsapp;package=com.whatsapp;end`
-      : `whatsapp://send?${query}`;
-    showToast('✅ جاري فتح تطبيق واتساب...');
-    return;
-  }
-  window.open(`https://web.whatsapp.com/send?${query}`,'_blank','noopener');
-  showToast('✅ جاري فتح واتساب ويب...');
-}
-function accessCode_(){ return sessionStorage.getItem('accessCode') || ''; }
-async function apiList_(){
-  const j = await SBT.request(GOOGLE_SHEET_URL, 'list');
-  if(!j.success) throw new Error(j.error || 'تعذر تحميل البيانات');
-  return j.records || [];
-}
-async function fetchStudentsStats(className){
-  try {
-    const records = await apiList_(), stats = {};
-    records.forEach(r => {
-      if ((r.className || '').replace(' ', '/') !== className) return;
-      stats[r.studentName] ||= {neg:0,pos:0};
-      r.isPositive ? stats[r.studentName].pos++ : stats[r.studentName].neg++;
-    });
-    return stats;
-  } catch(e){ showToast('❌ تعذر تحميل الإحصائيات'); return {}; }
-}
-async function saveData(){
-  const studentName=document.getElementById('studentName').value;
-  const className=document.getElementById('className').value;
-  const behaviors=getSelectedBehaviors();
-  const date=document.getElementById('date').value;
-  if(!className || !studentName || !date || !behaviors.length){ showToast('⚠️ أكمل الشعبة والطالب والتاريخ والسلوك'); return; }
-  const button = document.querySelector('.btn-warning');
-  if(button) button.disabled=true;
-  showToast('⏳ جاري الحفظ والتحقق...');
-  try {
-    const payload={action:'create',accessCode:accessCode_(),className,studentName,date,behaviors,
-      notes:document.getElementById('notes').value,actionTaken:document.getElementById('action').value,
-      isPositive:isPositiveReport(),reportType:getReportType()};
-    const result=await SBT.request(GOOGLE_SHEET_URL, 'create', payload);
-    if(!result.success) throw new Error(result.error || 'فشل الحفظ');
-    showToast('✅ تم حفظ التقرير بنجاح');
-    const selected=studentName; await loadStudents();
-    if(document.getElementById('className').value===className) { document.getElementById('studentName').value=selected; document.querySelectorAll('.student-chip').forEach(c=>c.classList.toggle('selected',c.title.split('\n')[0]===selected)); }
-  } catch(e){ showToast(`❌ ${e.message || 'تعذر الحفظ'}`); }
-  finally { if(button) button.disabled=false; }
-}
-</script>
 </body>
 </html>
-
